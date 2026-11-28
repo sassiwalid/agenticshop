@@ -70,6 +70,11 @@ Six tests pass.
 
        git show main:exercises/exercise-01/starter/harness/AGENTS.md > AGENTS.md
 
+   Claude Code reads `CLAUDE.md`, not `AGENTS.md`. If you use it, add a one-line `CLAUDE.md`
+   that imports the file. Module 2 explains why the content stays in `AGENTS.md`.
+
+       printf '@AGENTS.md\n' > CLAUDE.md
+
 3. Print the task, start a new agent session and give it that text.
 
        git show main:exercises/exercise-01/starter/harness/task.md
