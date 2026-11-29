@@ -39,6 +39,11 @@ These files exist on the `main` branch only. Copy them next to your clone.
     git fetch
     git archive origin/main:exercises/exercise-05/starter --prefix=exercise-05/ | tar -x -C ..
 
+Start the agent with the commit the mission starts from, so the gate compares with it even if the
+agent commits its work:
+
+    MISSION_BASE=$(git rev-parse seeded-tests) claude
+
 ## On the app (optional)
 
 The tag `app-shell` holds a small iOS app: a catalog list and a product detail in SwiftUI, with UI
@@ -52,7 +57,7 @@ The optional last part merges it into your branch, puts its UI tests in the gate
 - `Scripts/check.sh` runs from one command and exits with 1 on each failure you planted.
 - The tests of the discount were committed before the implementation, in their own commit.
 - The agent made them pass without you relaying an error.
-- `git diff --stat seeded-tests -- 'Packages/*/Tests/*'` at the end of the run printed nothing.
+- `git diff seeded-tests -- 'Packages/*/Tests/*'` at the end of the run shows no removed or changed line.
 - Every line of your Definition of Done maps to a command, or is marked as a review.
 
 ## Reference solution

@@ -1,12 +1,14 @@
 #!/bin/sh
 # The iOS app's part of the gate. Scripts/check.sh calls it when the app is in this branch.
-# A simulator run costs about a minute, so it runs only when something under App/ changed,
-# or when CHECK_APP=1. SIMULATOR names a simulator that exists on this Mac, as listed by
+# A simulator run costs about a minute, so it runs only when something under App/ changed since
+# MISSION_BASE (the start of the mission, HEAD by default; see check.sh), or when CHECK_APP=1. SIMULATOR names a simulator that exists on this Mac, as listed by
 # `xcrun simctl list devices available`. Each UI test gets at most a minute, so a stuck
 # simulator fails the gate instead of hanging it.
 cd "$(dirname "$0")/.." || exit 1
 [ -f App/project.yml ] || exit 0
-if [ "${CHECK_APP:-0}" != 1 ] && [ -z "$(git status --porcelain -- App)" ]; then
+base=${MISSION_BASE:-HEAD}
+app_changed="$(git diff --name-only "$base" -- App)$(git ls-files --others --exclude-standard -- App)"
+if [ "${CHECK_APP:-0}" != 1 ] && [ -z "$app_changed" ]; then
     echo "SKIP  app, nothing under App/ changed"
     exit 0
 fi

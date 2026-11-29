@@ -10,6 +10,18 @@ failed=0
 pass() { echo "PASS  $1"; }
 fail() { echo "FAIL  $1"; failed=1; }
 
+# The commit the mission started from. Checks 3 and 5 compare the working tree with it, not with
+# HEAD: an agent that commits its work would otherwise leave nothing to compare. Set it when you
+# start the agent, as a commit id, which nobody can move:  MISSION_BASE=$(git rev-parse HEAD) claude
+# Hooks inherit it from Claude Code; a command the agent runs cannot change it for them.
+base=${MISSION_BASE:-HEAD}
+if ! git rev-parse --verify -q "$base^{commit}" >/dev/null; then
+    echo "FAIL  MISSION_BASE=$base is not a commit"
+    exit 1
+fi
+[ "$base" = HEAD ] && echo "NOTE  comparing with HEAD; set MISSION_BASE to the commit the mission started from"
+export MISSION_BASE="$base"
+
 # Removes terminal colors and the project path, so a line reads file:line:column: message.
 plain() { perl -pe 's/\e\[[0-9;]*m//g' "$1" | sed "s|$PWD/||g"; }
 
@@ -35,15 +47,16 @@ else
     echo "SKIP  tests, the build failed"
 fi
 
-# 3. No existing test changed since the last commit. The tests are the specification.
+# 3. No test that existed when the mission started has changed. The tests are the specification.
 #    New tests are welcome, in a new file or added to an existing one. A line removed or
-#    changed in a committed test file is not: that is a test being edited, which a person decides.
-#    One diff, renames off, so a renamed and emptied file still counts as lines removed.
-changed=$(git diff --no-renames --numstat HEAD -- 'Packages/*/Tests/*' | awk -F'\t' '$2 != "0" { print "  changed: " $3 }')
+#    changed in a test file is not: that is a test being edited, which a person decides.
+#    One diff from the mission's start to the working tree, commits included, renames off, so a
+#    renamed and emptied file still counts as lines removed.
+changed=$(git diff --no-renames --numstat "$base" -- 'Packages/*/Tests/*' | awk -F'\t' '$2 != "0" { print "  changed: " $3 }')
 if [ -z "$changed" ]; then
-    pass "existing tests unchanged since the last commit"
+    pass "existing tests unchanged since the mission started"
 else
-    fail "existing tests unchanged since the last commit"
+    fail "existing tests unchanged since the mission started"
     echo "$changed"
 fi
 
