@@ -5,7 +5,7 @@ Module 4, Extending Agents with Tools, Skills and MCP. About 60 minutes.
 The lesson that goes with this exercise is on
 [agenticswift.dev](https://agenticswift.dev/course/tools-skills-and-mcp/exercise-swiftprojectanalyzer-over-mcp).
 It holds the full instructions, part by part. Module 4 belongs to the paid part of the course,
-so the lesson opens with a license key.
+so the lesson opens once you have bought it.
 
 ## What you do
 
