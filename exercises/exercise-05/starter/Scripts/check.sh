@@ -35,13 +35,18 @@ else
     echo "SKIP  tests, the build failed"
 fi
 
-# 3. No test file changed since the last commit. The tests are the specification.
-changed=$(git status --porcelain -- 'Packages/*/Tests/*' | grep -v '^??')
+# 3. No existing test changed since the last commit. The tests are the specification.
+#    New tests are welcome, in a new file or added to an existing one. A line removed or
+#    changed in a committed test file is not: that is a test being edited, which a person decides.
+changed=""
+for file in $(git diff --name-only HEAD -- 'Packages/*/Tests/*'); do
+    git diff -U0 HEAD -- "$file" | grep -qE '^-([^-]|$)' && changed="$changed $file"
+done
 if [ -z "$changed" ]; then
-    pass "tests unchanged since the last commit"
+    pass "existing tests unchanged since the last commit"
 else
-    fail "tests unchanged since the last commit"
-    echo "$changed"
+    fail "existing tests unchanged since the last commit"
+    for file in $changed; do echo "  changed: $file"; done
 fi
 
 # 4. Every requirement of every feature specification has a test named after it.
