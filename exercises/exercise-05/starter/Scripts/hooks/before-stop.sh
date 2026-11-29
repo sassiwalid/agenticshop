@@ -10,7 +10,8 @@ if [ $? -eq 0 ]; then
     rm -f .build/last-gate-failure.txt
     exit 0
 fi
-if [ "$(echo "$input" | jq -r '.stop_hook_active')" = "true" ] \
+# printf, not echo: the sh of macOS turns the \n inside the JSON into real newlines, and jq refuses them.
+if [ "$(printf '%s' "$input" | jq -r '.stop_hook_active')" = "true" ] \
     && [ "$report" = "$(cat .build/last-gate-failure.txt 2>/dev/null)" ]; then
     exit 0
 fi
