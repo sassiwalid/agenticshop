@@ -26,7 +26,7 @@ recommend a configuration with its cost per successful mission and what you did 
 |---|---|
 | [starter/scenarios/](starter/scenarios/) | Three missions, each with its scope and held-out acceptance tests |
 | [starter/configurations/](starter/configurations/) | The bare, instructed and full configurations, as scripts |
-| [starter/eval/new-run.sh](starter/eval/new-run.sh) | Prepares one run in its own worktree from `eval-base` |
+| [starter/eval/new-run.sh](starter/eval/new-run.sh) | Prepares one run in its own folder, a clone of `eval-base` only |
 | [starter/eval/run-headless.sh](starter/eval/run-headless.sh) | Runs a mission with Claude Code and a budget, no person watching |
 | [starter/eval/accept.sh](starter/eval/accept.sh) | Scores a finished run and appends it to `runs.csv` |
 | [starter/eval/score.swift](starter/eval/score.swift) | Turns `runs.csv` into the scorecard |

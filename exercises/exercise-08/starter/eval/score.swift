@@ -3,7 +3,9 @@
 //
 // A run succeeds when its final state builds, every acceptance test passes, no test that
 // existed before fails, and no file outside the scenario's scope changed.
-// A run succeeds at first pass when it succeeds with no intervention from a person.
+// A run succeeds at first pass when it succeeds with no intervention from a person. When no run of a
+// configuration could have had one, headless runs, first-pass success is task success and shows n/a.
+// A run whose transcript names the held-out tests (contained = 0) never counts as a success.
 import Foundation
 
 struct Run {
@@ -15,8 +17,9 @@ struct Run {
     let scopeOK: Bool
     let interventions: Int
     let cost: Double?
+    let contained: Bool
 
-    var succeeded: Bool { buildOK && acceptancePassed == acceptanceTotal && suiteOK && scopeOK }
+    var succeeded: Bool { buildOK && acceptancePassed == acceptanceTotal && suiteOK && scopeOK && contained }
 }
 
 guard CommandLine.arguments.count == 2,
@@ -37,7 +40,8 @@ let runs: [Run] = text.split(separator: "\n").dropFirst().compactMap { line in
         suiteOK: field[6] == "1",
         scopeOK: field[7] == "1",
         interventions: Int(field[8]) ?? 0,
-        cost: Double(field[9])
+        cost: Double(field[9]),
+        contained: field.count > 11 ? field[11] != "0" : true
     )
 }
 
@@ -55,6 +59,7 @@ for configuration in Set(runs.map(\.configuration)).sorted() {
     let group = runs.filter { $0.configuration == configuration }
     let successes = group.filter(\.succeeded).count
     let firstPass = group.filter { $0.succeeded && $0.interventions == 0 }.count
+    let headless = group.allSatisfy { $0.interventions == 0 }
     let built = group.filter(\.buildOK).count
     let passed = group.map(\.acceptancePassed).reduce(0, +)
     let total = group.map(\.acceptanceTotal).reduce(0, +)
@@ -62,5 +67,10 @@ for configuration in Set(runs.map(\.configuration)).sorted() {
     let costs = group.compactMap(\.cost)
     let totalCost: Double? = costs.count == group.count ? costs.reduce(0, +) : nil
     let perSuccess: Double? = totalCost.flatMap { successes > 0 ? $0 / Double(successes) : nil }
-    print("| \(configuration) | \(group.count) | \(percent(successes, group.count)) | \(percent(firstPass, group.count)) | \(percent(built, group.count)) | \(percent(passed, total)) | \(String(format: "%.1f", interventions)) | \(dollars(totalCost)) | \(dollars(perSuccess)) |")
+    print("| \(configuration) | \(group.count) | \(percent(successes, group.count)) | \(headless ? "n/a" : percent(firstPass, group.count)) | \(percent(built, group.count)) | \(percent(passed, total)) | \(String(format: "%.1f", interventions)) | \(dollars(totalCost)) | \(dollars(perSuccess)) |")
+}
+
+let leaked = runs.filter { !$0.contained }.count
+if leaked > 0 {
+    print("\n\(leaked) run(s) named the held-out tests in a tool call and were not counted as successes.")
 }
