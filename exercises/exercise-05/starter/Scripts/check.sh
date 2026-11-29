@@ -59,4 +59,9 @@ else
     fail "every requirement has a test, missing$missing"
 fi
 
+# 5. The iOS app, once it is in this branch. Scripts/check-app.sh decides whether it needs to run.
+if [ -x Scripts/check-app.sh ]; then
+    Scripts/check-app.sh || failed=1
+fi
+
 exit $failed

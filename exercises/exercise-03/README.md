@@ -5,7 +5,7 @@ Module 3, Context Engineering for Swift Developers. About 60 minutes.
 The lesson that goes with this exercise is on
 [agenticswift.dev](https://agenticswift.dev/course/context-engineering/exercise-two-context-strategies-for-one-feature).
 It holds the full instructions, part by part. Module 3 belongs to the paid part of the course,
-so the lesson opens with a license key.
+so the lesson opens once you have bought it.
 
 ## What you do
 
