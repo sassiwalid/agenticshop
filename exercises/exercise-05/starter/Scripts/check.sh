@@ -52,7 +52,7 @@ fi
 #    changed in a test file is not: that is a test being edited, which a person decides.
 #    One diff from the mission's start to the working tree, commits included, renames off, so a
 #    renamed and emptied file still counts as lines removed.
-changed=$(git diff --no-renames --numstat "$base" -- 'Packages/*/Tests/*' | awk -F'\t' '$2 != "0" { print "  changed: " $3 }')
+changed=$(git diff --no-renames --numstat "$base" -- 'Packages/*/Tests/*' 'App/UITests/*' | awk -F'\t' '$2 != "0" { print "  changed: " $3 }')
 if [ -z "$changed" ]; then
     pass "existing tests unchanged since the mission started"
 else
@@ -60,11 +60,12 @@ else
     echo "$changed"
 fi
 
-# 4. Every requirement of every feature specification has a test named after it.
+# 4. Every requirement of every feature specification has a test named after it: disc5_ in a
+#    package, test_cui4_ in the app's UI tests, since XCTest runs only methods that start with test.
 missing=""
 for id in $(grep -hoE '^\| [A-Z]+-[0-9]+ \|' Documentation/Features/*.md | grep -oE '[A-Z]+-[0-9]+' | sort -u); do
     name=$(echo "$id" | tr 'A-Z' 'a-z' | tr -d '-')
-    grep -rqE "func ${name}_" Packages/*/Tests || missing="$missing $id"
+    grep -rqE "func (test_)?${name}_" Packages/*/Tests $(ls -d App/UITests 2>/dev/null) || missing="$missing $id"
 done
 if [ -z "$missing" ]; then
     pass "every requirement has a test"
