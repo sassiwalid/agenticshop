@@ -20,9 +20,11 @@ Build and run the UI tests on a simulator, from the root of the repository. Pick
 
 See a screen as a person would, in light or dark mode. The script builds the app, opens the
 product whose id you give, and prints the path of a PNG under `.build/screens/`. Without an id it
-shows the catalog. `SIMULATOR` picks another simulator.
+shows the catalog, and `cart` opens the cart once the app has one. Further arguments go to the
+app. `SIMULATOR` picks another simulator, and `TEXT_SIZE` a text size.
 
     Scripts/screenshot.sh mug dark
+    TEXT_SIZE=accessibility-extra-extra-extra-large Scripts/screenshot.sh
 
 The app opens a product at launch when it is given `-openProduct <id>`, so scripts reach a screen
 without tapping.
