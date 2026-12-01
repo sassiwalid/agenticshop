@@ -18,6 +18,15 @@ Build and run the UI tests on a simulator, from the root of the repository. Pick
     xcodebuild test -project App/AgenticShopApp.xcodeproj -scheme AgenticShopApp \
         -destination 'platform=iOS Simulator,name=iPhone 18 Pro' -derivedDataPath .build/AppDerivedData -quiet
 
+See a screen as a person would, in light or dark mode. The script builds the app, opens the
+product whose id you give, and prints the path of a PNG under `.build/screens/`. Without an id it
+shows the catalog. `SIMULATOR` picks another simulator.
+
+    Scripts/screenshot.sh mug dark
+
+The app opens a product at launch when it is given `-openProduct <id>`, so scripts reach a screen
+without tapping.
+
 The app is on the tag `app-shell`, built on `baseline`. The course has you merge it into your own
 branch at module 5, with `git merge app-shell`. The libraries still build and test with
 `swift build` and `swift test` on a Mac, with or without the app.
