@@ -8,9 +8,12 @@ struct CatalogView: View {
 
     @State private var products: [Product] = []
     @State private var failed = false
+    /// A product id given at launch, `-openProduct mug`, opens its detail at once. Scripts use it to
+    /// reach a screen without tapping.
+    @State private var path: [Product.ID] = UserDefaults.standard.string(forKey: "openProduct").map { [$0] } ?? []
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             List(products) { product in
                 NavigationLink(value: product.id) {
                     ProductRow(product: product)
