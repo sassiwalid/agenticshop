@@ -3,24 +3,29 @@
 Agent and model used:
 Date:
 
-## The two runs
+## My prediction for run C
 
-| Criterion | Run A, baseline | Run B, configured |
-|---|---|---|
-| Prompt given | | |
-| Instruction file present | no | yes |
-| Scope stated | no | yes |
-| Verification command given | no | yes |
-| `swift build` after the run | | |
-| `swift test` after the run | | |
-| Tests written by the agent | | |
-| Requirements covered by a test (out of 4) | | |
-| Files changed inside `Packages/Catalog` | | |
-| Files changed outside `Packages/Catalog` | | |
-| Questions the agent asked | | |
-| Times you had to correct it | | |
-| Elapsed time | | |
-| Tokens used, if your tool reports them | | |
+Written before running it. Will the search still be right? Will the tests still carry the
+identifiers? Will there be fewer of them?
+
+## The four runs
+
+| Criterion | A, one line | R, requirements | B, harness | C, one part out |
+|---|---|---|---|---|
+| Instruction file present | no | no | yes | yes |
+| Requirements given | no | yes | yes | yes |
+| Scope stated | no | no | yes | yes |
+| Tests named after requirements asked for | no | no | yes | no |
+| `swift test` after the run | | | | |
+| `kit` finds nothing | | | | |
+| Tests the agent added | | | | |
+| Requirements met, out of 4 | | | | |
+| Requirements named in a test, out of 4 | | | | |
+| Files changed outside `Packages/Catalog`, besides the harness files | | | | |
+| Questions the agent asked | | | | |
+| Times you had to correct it | | | | |
+| Elapsed time | | | | |
+| Tokens used, if your tool reports them | | | | |
 
 ## What differed
 
@@ -33,6 +38,8 @@ List each difference you observed, one per line, with the harness element you at
 ## What did not differ
 
 Things the harness did not change. They matter as much as the differences.
+
+## Where my prediction was wrong
 
 ## One run is one sample
 

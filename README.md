@@ -38,7 +38,7 @@ Exercise files live under `exercises/` on the `main` branch only. A branch creat
 
 | Exercise | Module | State |
 |---|---|---|
-| [01. Baseline versus configured](exercises/exercise-01/README.md) | 1. Agent Harness Foundations | Ready |
+| [01. Which part did the work?](exercises/exercise-01/README.md) | 1. Agent Harness Foundations | Ready |
 | [02. Prepare AgenticShop for agents](exercises/exercise-02/README.md) | 2. Building Agent-Ready Swift Repositories | Ready |
 | [03. Two context strategies for one feature](exercises/exercise-03/README.md) | 3. Context Engineering for Swift Developers | Ready |
 | [04. SwiftProjectAnalyzer over MCP](exercises/exercise-04/README.md) | 4. Extending Agents with Tools, Skills and MCP | Ready |
