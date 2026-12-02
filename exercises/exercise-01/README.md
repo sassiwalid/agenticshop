@@ -125,16 +125,20 @@ Write down what you expect before you run it.
 On each branch, add this test, which the agent didn't write. If your agent chose another name than
 `search`, use it.
 
-    cat >> Packages/Catalog/Tests/ProductCatalogTests.swift <<'SWIFT'
+    cat >> Packages/Catalog/Tests/ProductCatalogTests.swift <<'EOF'
 
     @Test func partOfATagFindsNothing() async throws {
         let catalog = InMemoryProductCatalog(products: [mug])
         #expect(try await catalog.search("kit") == [])
     }
-    SWIFT
+    EOF
     swift test --filter partOfATagFindsNothing
 
-Then put the file back.
+This adds the test to the end of the file, then runs only that test. `EOF` marks where the code stops,
+and it isn't added to the file. If you prefer, open the file in Xcode, paste the Swift code at the end,
+and run the test there.
+
+Then put the file back as it was in your last commit. Commit the run first, or you lose its tests too.
 
     git checkout -- Packages/Catalog/Tests/ProductCatalogTests.swift
 
