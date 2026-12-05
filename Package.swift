@@ -27,5 +27,6 @@ let package = Package(
         .testTarget(name: "DesignSystemTests", dependencies: ["DesignSystem"], path: "Packages/DesignSystem/Tests"),
         .testTarget(name: "NetworkingTests", dependencies: ["Networking"], path: "Packages/Networking/Tests"),
         .testTarget(name: "CatalogTests", dependencies: ["Catalog"], path: "Packages/Catalog/Tests"),
+        .testTarget(name: "ShoppingCartTests", dependencies: ["ShoppingCart", "Catalog"], path: "Packages/ShoppingCart/Tests"),
     ]
 )
