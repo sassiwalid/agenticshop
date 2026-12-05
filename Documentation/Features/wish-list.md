@@ -74,7 +74,8 @@ The number of customers who have saved at least one product.
 1. The save toggle shows that the product is saved.
 2. The customer selects the save toggle.
 3. The customer is not asked to confirm. A loading indicator is shown while the request is in progress.
-4. When the operation is confirmed, the toggle shows that the product is not saved.
+4. When the operation is confirmed, the toggle shows that the product is not saved. No undo is
+   offered.
 5. If the operation fails, the toggle keeps showing "saved" and an error message is shown.
 
 ### Flow C. A guest tries to save a product
@@ -89,7 +90,9 @@ The number of customers who have saved at least one product.
 
 1. A signed-in customer opens the Account section and chooses the wish list.
 2. The wish list shows the saved products, most recently saved first.
-3. Each entry shows the product image, name, current price and availability.
+3. Each entry shows the product image, name, current price and availability. An out-of-stock
+   product is marked as out of stock. A discontinued product is greyed out and shows
+   "No longer available" in place of its price.
 4. If the wish list is empty, an empty state explains that no product has been saved yet and
    offers a "Continue shopping" action.
 
@@ -97,8 +100,14 @@ The number of customers who have saved at least one product.
 
 - Selecting an available or out-of-stock product opens its product detail page.
 - Selecting a discontinued product shows "No longer available". No detail page opens.
-- Removing a product removes it immediately, following the same confirmation and failure
-  behavior as Flow B.
+- Removing a product follows the same behavior as Flow B:
+  1. The customer selects the remove control of an entry. They are not asked to confirm.
+  2. A loading indicator is shown on that remove control while the request is in progress. The
+     entry stays in the wish list.
+  3. When the removal is confirmed as completed, the entry leaves the wish list. No undo is
+     offered.
+  4. If the removal fails, the entry stays in the wish list and an error message is shown.
+- A discontinued product is removed the same way as any other product.
 - To buy a saved product, the customer opens its detail page, selects any required variant and
   adds it to the cart from there.
 
@@ -151,7 +160,7 @@ The number of customers who have saved at least one product.
 | Id | Requirement |
 |---|---|
 | WISH-23 | Saved products are shown most recently saved first. The order cannot be changed. |
-| WISH-24 | Each entry shows the product image, name, price and availability status. |
+| WISH-24 | Each entry shows the product image, name, price and availability status. For a discontinued product, "No longer available" replaces the price (WISH-34). |
 | WISH-25 | The price shown is the current catalog price, displayed the same way as in product listings. It is never the price at the time of saving. |
 | WISH-26 | The date a product was saved is not shown. |
 | WISH-27 | Each entry offers a way to remove the product from the wish list. |
@@ -199,7 +208,7 @@ Each criterion is written as Given / When / Then and names the requirements it c
 | AC-1 | Given a new customer account, when the customer opens the wish list from the Account section, then it exists, contains no products and shows the empty state with "Continue shopping". | WISH-1, WISH-4, WISH-30 |
 | AC-2 | Given the empty state, when the customer selects "Continue shopping", then the product catalog opens. | WISH-31 |
 | AC-3 | Given a signed-in customer and an unsaved product, when they select its save toggle on the detail page, in search results or on a category page, then the toggle shows "saved" after confirmation and the product appears first in the wish list. | WISH-5, WISH-9, WISH-19, WISH-23 |
-| AC-4 | Given a saved product, when the customer selects its save toggle, then the toggle shows "not saved" after confirmation, the product is no longer in the wish list, and the customer was not asked to confirm. | WISH-10, WISH-22 |
+| AC-4 | Given a saved product, when the customer selects its save toggle, then the toggle shows "not saved" after confirmation, the product is no longer in the wish list, the customer was not asked to confirm, and no undo is offered. | WISH-10, WISH-19, WISH-22 |
 | AC-5 | Given a product saved from a listing, when the customer views it in search results, on a category page and on its detail page, then every toggle shows "saved". | WISH-7 |
 | AC-6 | Given a product with variants, when the customer selects a variant on the detail page and saves the product, then the wish list holds the product with no variant. | WISH-11 |
 | AC-7 | Given a saved product, when the customer looks at the wish list, then it appears exactly once and has no quantity. | WISH-12 |
@@ -211,18 +220,18 @@ Each criterion is written as Given / When / Then and names the requirements it c
 | AC-13 | Given a guest whose account already has product P saved, when they select P's save toggle and sign in, then P is still saved. | WISH-17 |
 | AC-14 | Given a guest asked to sign in, when they cancel, then nothing is saved and they are on the same page. | WISH-18 |
 | AC-15 | Given a signed-in customer with saved products, when they sign out, then every save toggle shows "not saved". | WISH-8 |
-| AC-16 | Given a save in progress, when the request has not completed, then a loading indicator is shown and the toggle has not changed. | WISH-19, WISH-20 |
+| AC-16 | Given a save or a removal in progress, with the save toggle or from the wish list screen, when the request has not completed, then a loading indicator is shown on the selected control, the toggle has not changed and the wish list entry is still shown. | WISH-19, WISH-20 |
 | AC-17 | Given a save or a removal that fails, when the failure occurs, then the toggle or the wish list keeps its previous state and an error message is shown. | WISH-21 |
 | AC-18 | Given a wish list entry, when the customer removes it from the wish list screen, then the customer is not asked to confirm, it disappears once the removal is confirmed as completed, and no undo is offered. | WISH-19, WISH-22, WISH-27 |
 | AC-19 | Given a saved product, when the customer views its entry, then it shows the image, name, price and availability status, and no save date. | WISH-24, WISH-26 |
 | AC-20 | Given a saved product whose catalog price changed since it was saved, when the customer opens the wish list, then the entry shows the new price in the same format as in listings. | WISH-25 |
-| AC-21 | Given a wish list entry, when the customer looks for an add-to-cart action, then there is none. Selecting the entry opens the detail page. | WISH-28, WISH-29 |
+| AC-21 | Given a wish list entry, when the customer looks for an add-to-cart action, then there is none. Selecting the entry, when the product is not discontinued, opens the detail page. | WISH-28, WISH-29 |
 | AC-22 | Given the shopping cart, when the customer views it, then it offers no save toggle. | WISH-6 |
 | AC-23 | Given a saved product that goes out of stock, when the customer opens the wish list, then the product is still there, marked as out of stock, and selecting it opens its detail page showing its availability. | WISH-32, WISH-33 |
 | AC-24 | Given a saved product that is discontinued, when the customer opens the wish list, then the product is still there, greyed out, with "No longer available" and no price. | WISH-34 |
 | AC-25 | Given a discontinued saved product, when the customer selects it, then no detail page opens and "No longer available" is shown. When they remove it, it leaves the wish list. | WISH-35, WISH-36 |
 | AC-26 | Given a saved product, when the customer adds it to the cart and completes a purchase, then it is still in the wish list. | WISH-37, WISH-38 |
-| AC-27 | Given a customer signed in on two devices, when they save a product on the first and then load the wish list on the second, then the product is there. | WISH-39, WISH-40 |
+| AC-27 | Given a customer signed in on two devices, when they save a product on the first and then load the wish list or a listing containing that product on the second, then the product is in the wish list and its save toggle shows "saved". | WISH-39, WISH-40 |
 | AC-28 | Given two customers, when one saves products, then the other's wish list does not change and cannot be viewed by the first. | WISH-2 |
 | AC-29 | Given customers with and without saved products, when the success measure is read, then it counts only the customers with at least one saved product. | WISH-41 |
 
