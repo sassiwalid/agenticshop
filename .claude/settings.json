@@ -10,5 +10,22 @@
         ]
       }
     ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(swift build *)",
+      "Bash(swift test *)",
+      "Bash(git status)",
+      "Bash(git diff *)"
+    ],
+    "ask": [
+      "Bash(git push *)"
+    ],
+    "deny": [
+      "Read(./Config/Secrets.xcconfig)",
+      "Edit(**/*.pbxproj)",
+      "Edit(**/*.entitlements)",
+      "Bash(git push --force *)"
+    ]
   }
 }
