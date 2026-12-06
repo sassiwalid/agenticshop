@@ -13,10 +13,12 @@
   },
   "permissions": {
     "allow": [
-      "Bash(swift build *)",
-      "Bash(swift test *)",
+      "Bash(swift build)",
+      "Bash(swift test)",
+      "Bash(swift test --filter *)",
       "Bash(git status)",
-      "Bash(git diff *)"
+      "Bash(git diff)",
+      "Bash(git diff --stat)"
     ],
     "ask": [
       "Bash(git push *)"
@@ -25,7 +27,11 @@
       "Read(./Config/Secrets.xcconfig)",
       "Edit(**/*.pbxproj)",
       "Edit(**/*.entitlements)",
-      "Bash(git push --force *)"
+      "Bash(git push --force *)",
+      "Bash(git diff --no-index*)",
+      "Bash(git diff *--no-index*)",
+      "Bash(git diff *--output*)",
+      "Bash(git diff *--ext-diff*)"
     ]
   }
 }
