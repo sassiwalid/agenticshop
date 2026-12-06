@@ -33,5 +33,17 @@
       "Bash(git diff *--output*)",
       "Bash(git diff *--ext-diff*)"
     ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "allowUnsandboxedCommands": false,
+    "excludedCommands": [
+    "swift build *"
+  ],
+    "filesystem": {
+      "denyRead": [
+        "./Config/Secrets.xcconfig"
+      ]
+    }
   }
 }
