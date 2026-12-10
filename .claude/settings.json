@@ -11,37 +11,41 @@
       }
     ],
     "PreToolUse": [
-    {
-      "matcher": "Skill",
-      "hooks": [
-        {
-          "type": "command",
-          "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/skill-usage.sh"
-        }
-      ]
-    }
-  ],
-   "SessionStart": [
-  {
-    "matcher": "startup|resume|clear|compact|fork",
-    "hooks": [
       {
-        "type": "command",
-        "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/git-context.sh"
+        "matcher": "Skill",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/skill-usage.sh"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact|fork",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/git-context.sh"
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/ios-context.sh"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/shopping-cart-context.sh"
+          }
+        ]
       }
     ]
-  }
-  ],
-  "UserPromptSubmit": [
-    {
-      "hooks": [
-        {
-           "type": "command",
-           "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/shopping-cart-context.sh"
-        }
-      ]
-    }
-  ]
   },
   "permissions": {
     "allow": [
@@ -70,8 +74,8 @@
     "enabled": true,
     "allowUnsandboxedCommands": false,
     "excludedCommands": [
-    "swift build *"
-  ],
+      "swift build *"
+    ],
     "filesystem": {
       "denyRead": [
         "./Config/Secrets.xcconfig"
