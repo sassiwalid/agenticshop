@@ -20,6 +20,27 @@
         }
       ]
     }
+  ],
+   "SessionStart": [
+  {
+    "matcher": "startup|resume|clear|compact|fork",
+    "hooks": [
+      {
+        "type": "command",
+        "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/git-context.sh"
+      }
+    ]
+  }
+  ],
+  "UserPromptSubmit": [
+    {
+      "hooks": [
+        {
+           "type": "command",
+           "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/shopping-cart-context.sh"
+        }
+      ]
+    }
   ]
   },
   "permissions": {
