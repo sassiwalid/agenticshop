@@ -12,10 +12,13 @@ struct ProductDetailView: View {
             Text(product.name)
                 .font(.largeTitle.bold())
                 .accessibilityIdentifier("product.detail.name")
-            Text(formatter.string(amount: product.price.amount, currencyCode: product.price.currencyCode))
-                .font(.title2)
-                .monospacedDigit()
-                .accessibilityIdentifier("product.detail.price")
+            Text(
+                formatter.string(
+                    amount: product.price.amount, currencyCode: product.price.currencyCode)
+            )
+            .font(.title2)
+            .monospacedDigit()
+            .accessibilityIdentifier("product.detail.price")
             if !product.tags.isEmpty {
                 Text(product.tags.joined(separator: ", "))
                     .foregroundStyle(.secondary)

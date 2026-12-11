@@ -1,5 +1,5 @@
-import Foundation
 import Catalog
+import Foundation
 
 /// The products the app shows until it talks to a backend. The same names as the tests of Catalog.
 enum SampleProducts {

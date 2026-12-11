@@ -32,6 +32,10 @@ public struct Cart: Sendable, Equatable {
     /// The quantities a line may have.
     public static let quantityRange = 1...99
 
+    /// A cart with no lines (CART-7).
+    // swift-format-ignore: DontRepeatTypeInStaticProperties
+    public static let emptyCart = Cart()
+
     /// The lines, in the order their products were first added.
     public private(set) var lines: [CartLine] = []
 
@@ -56,7 +60,9 @@ public struct Cart: Sendable, Equatable {
     /// Exact `Decimal` arithmetic, not rounded.
     public var subtotal: Money? {
         guard let currencyCode else { return nil }
-        let amount = lines.reduce(Decimal(0)) { $0 + $1.product.price.amount * Decimal($1.quantity) }
+        let amount = lines.reduce(Decimal(0)) {
+            $0 + $1.product.price.amount * Decimal($1.quantity)
+        }
         return Money(amount: amount, currencyCode: currencyCode)
     }
 

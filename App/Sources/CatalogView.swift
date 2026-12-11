@@ -11,7 +11,8 @@ struct CatalogView: View {
     @State private var isLoading = true
     /// A product id given at launch, `-openProduct mug`, opens its detail at once. Scripts use it to
     /// reach a screen without tapping.
-    @State private var path: [Product.ID] = UserDefaults.standard.string(forKey: "openProduct").map { [$0] } ?? []
+    @State private var path: [Product.ID] =
+        UserDefaults.standard.string(forKey: "openProduct").map { [$0] } ?? []
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -30,7 +31,8 @@ struct CatalogView: View {
             }
             .overlay {
                 if failed {
-                    ContentUnavailableView("The catalog could not be loaded", systemImage: "wifi.slash")
+                    ContentUnavailableView(
+                        "The catalog could not be loaded", systemImage: "wifi.slash")
                 } else if isLoading {
                     ProgressView()
                 } else if products.isEmpty {
@@ -57,9 +59,12 @@ private struct ProductRow: View {
         HStack {
             Text(product.name)
             Spacer()
-            Text(formatter.string(amount: product.price.amount, currencyCode: product.price.currencyCode))
-                .foregroundStyle(.secondary)
-                .monospacedDigit()
+            Text(
+                formatter.string(
+                    amount: product.price.amount, currencyCode: product.price.currencyCode)
+            )
+            .foregroundStyle(.secondary)
+            .monospacedDigit()
         }
         .padding(.vertical, Spacing.small)
     }
