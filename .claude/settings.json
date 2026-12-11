@@ -19,6 +19,15 @@
             "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/skill-usage.sh"
           }
         ]
+      },
+      {
+        "matcher": "Edit|Write|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/protect-generated.sh"
+          }
+        ]
       }
     ],
     "SessionStart": [
@@ -61,8 +70,8 @@
     ],
     "deny": [
       "Read(./Config/Secrets.xcconfig)",
-      "Edit(**/*.pbxproj)",
       "Edit(**/*.entitlements)",
+      "Edit(**/*.pbxproj)",
       "Bash(git push --force *)",
       "Bash(git diff --no-index*)",
       "Bash(git diff *--no-index*)",
