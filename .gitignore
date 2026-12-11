@@ -4,4 +4,5 @@ DerivedData/
 .DS_Store
 *.xcuserstate
 .claude/loads.log
+.claude/protect.log
 Config/Secrets.xcconfig
