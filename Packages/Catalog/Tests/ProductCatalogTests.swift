@@ -1,10 +1,14 @@
 import Foundation
 import Networking
 import Testing
+
 @testable import Catalog
 
-private let mug = Product(id: "mug", name: "Enamel Mug", price: Money(amount: 14, currencyCode: "EUR"), tags: ["kitchen"])
-private let poster = Product(id: "poster", name: "Swift Poster", price: Money(amount: 22, currencyCode: "EUR"), tags: ["office"])
+private let mug = Product(
+    id: "mug", name: "Enamel Mug", price: Money(amount: 14, currencyCode: "EUR"), tags: ["kitchen"])
+private let poster = Product(
+    id: "poster", name: "Swift Poster", price: Money(amount: 22, currencyCode: "EUR"),
+    tags: ["office"])
 
 @Test func findsAProductByIdentifier() async throws {
     let catalog = InMemoryProductCatalog(products: [mug, poster])
@@ -19,7 +23,9 @@ private let poster = Product(id: "poster", name: "Swift Poster", price: Money(am
 }
 
 @Test func surfacesAServerError() async {
-    let client = StubHTTPClient(responses: ["/products": HTTPResponse(statusCode: 500, body: Data())])
+    let client = StubHTTPClient(responses: [
+        "/products": HTTPResponse(statusCode: 500, body: Data())
+    ])
     await #expect(throws: HTTPError.unexpectedStatus(500)) {
         try await RemoteProductCatalog(client: client).products()
     }

@@ -12,7 +12,8 @@ final class CatalogUITests: XCTestCase {
         let app = XCUIApplication()
         app.launch()
         for id in ["mug", "poster", "press", "notebook", "tote"] {
-            XCTAssertTrue(app.buttons["product.row.\(id)"].waitForExistence(timeout: 10), "No row for \(id)")
+            XCTAssertTrue(
+                app.buttons["product.row.\(id)"].waitForExistence(timeout: 10), "No row for \(id)")
         }
     }
 

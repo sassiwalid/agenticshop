@@ -5,12 +5,18 @@ import Testing
 
 // Test matrix: cart-test-matrix.md. Specification: Documentation/Features/shopping-cart.md.
 
-private let mug = Product(id: "mug", name: "Enamel Mug", price: Money(amount: 14, currencyCode: "EUR"))
-private let poster = Product(id: "poster", name: "Swift Poster", price: Money(amount: 22, currencyCode: "EUR"))
-private let mugRepriced = Product(id: "mug", name: "Enamel Mug", price: Money(amount: 99, currencyCode: "EUR"))
-private let mugInUSD = Product(id: "mug", name: "Enamel Mug", price: Money(amount: 14, currencyCode: "USD"))
-private let cap = Product(id: "cap", name: "Swift Cap", price: Money(amount: 19, currencyCode: "USD"))
-private let posterLowercaseEUR = Product(id: "poster", name: "Swift Poster", price: Money(amount: 22, currencyCode: "eur"))
+private let mug = Product(
+    id: "mug", name: "Enamel Mug", price: Money(amount: 14, currencyCode: "EUR"))
+private let poster = Product(
+    id: "poster", name: "Swift Poster", price: Money(amount: 22, currencyCode: "EUR"))
+private let mugRepriced = Product(
+    id: "mug", name: "Enamel Mug", price: Money(amount: 99, currencyCode: "EUR"))
+private let mugInUSD = Product(
+    id: "mug", name: "Enamel Mug", price: Money(amount: 14, currencyCode: "USD"))
+private let cap = Product(
+    id: "cap", name: "Swift Cap", price: Money(amount: 19, currencyCode: "USD"))
+private let posterLowercaseEUR = Product(
+    id: "poster", name: "Swift Poster", price: Money(amount: 22, currencyCode: "eur"))
 
 private func euros(_ amount: Decimal) -> Money {
     Money(amount: amount, currencyCode: "EUR")
@@ -98,14 +104,18 @@ func cart3_rejectsOutOfRange(quantity: Int) throws {
     var cart = Cart()
     try cart.add(mug)
     let before = cart
-    #expect(throws: CartError.quantityOutOfRange(quantity)) { try cart.setQuantity(quantity, for: mug.id) }
+    #expect(throws: CartError.quantityOutOfRange(quantity)) {
+        try cart.setQuantity(quantity, for: mug.id)
+    }
     #expect(cart == before)
 }
 
 @Test("CART-3 setting quantity on an empty cart")
 func cart3_setQuantityOnEmptyCartThrows() {
     var cart = Cart()
-    #expect(throws: CartError.productNotInCart(id: poster.id)) { try cart.setQuantity(2, for: poster.id) }
+    #expect(throws: CartError.productNotInCart(id: poster.id)) {
+        try cart.setQuantity(2, for: poster.id)
+    }
     #expect(cart.lines.isEmpty)
 }
 
@@ -114,7 +124,9 @@ func cart3_setQuantityMissingProductThrows() throws {
     var cart = Cart()
     try cart.add(mug)
     let before = cart
-    #expect(throws: CartError.productNotInCart(id: poster.id)) { try cart.setQuantity(2, for: poster.id) }
+    #expect(throws: CartError.productNotInCart(id: poster.id)) {
+        try cart.setQuantity(2, for: poster.id)
+    }
     #expect(cart == before)
     #expect(cart.lines.first?.quantity == 1)
 }
@@ -124,7 +136,9 @@ func cart3_missingProductPrecedesRangeCheck() throws {
     var cart = Cart()
     try cart.add(mug)
     let before = cart
-    #expect(throws: CartError.productNotInCart(id: poster.id)) { try cart.setQuantity(0, for: poster.id) }
+    #expect(throws: CartError.productNotInCart(id: poster.id)) {
+        try cart.setQuantity(0, for: poster.id)
+    }
     #expect(cart == before)
 }
 
@@ -177,7 +191,8 @@ func cart5_subtotal() throws {
 
 @Test("CART-5 subtotal is exact in Decimal")
 func cart5_subtotalIsExactDecimal() throws {
-    let penny = Product(id: "penny", name: "Penny Sweet", price: euros(try #require(Decimal(string: "0.1"))))
+    let penny = Product(
+        id: "penny", name: "Penny Sweet", price: euros(try #require(Decimal(string: "0.1"))))
     var cart = Cart()
     try cart.add(penny)
     try cart.setQuantity(3, for: penny.id)
@@ -200,7 +215,9 @@ func cart6_currencyComparisonIsCaseSensitive() throws {
     var cart = Cart()
     try cart.add(mug)
     let before = cart
-    #expect(throws: CartError.currencyMismatch(cart: "EUR", product: "eur")) { try cart.add(posterLowercaseEUR) }
+    #expect(throws: CartError.currencyMismatch(cart: "EUR", product: "eur")) {
+        try cart.add(posterLowercaseEUR)
+    }
     #expect(cart == before)
 }
 
@@ -208,7 +225,9 @@ func cart6_currencyComparisonIsCaseSensitive() throws {
 func cart6_sameIDOtherCurrencyRejected() throws {
     var cart = Cart()
     try cart.add(mug)
-    #expect(throws: CartError.currencyMismatch(cart: "EUR", product: "USD")) { try cart.add(mugInUSD) }
+    #expect(throws: CartError.currencyMismatch(cart: "EUR", product: "USD")) {
+        try cart.add(mugInUSD)
+    }
     #expect(cart.lines.first?.quantity == 1)
     #expect(cart.lines.first?.product.price == euros(14))
 }
@@ -219,7 +238,9 @@ func cart6_currencyCheckPrecedesQuantityLimit() throws {
     try cart.add(mug)
     try cart.setQuantity(99, for: mug.id)
     let before = cart
-    #expect(throws: CartError.currencyMismatch(cart: "EUR", product: "USD")) { try cart.add(mugInUSD) }
+    #expect(throws: CartError.currencyMismatch(cart: "EUR", product: "USD")) {
+        try cart.add(mugInUSD)
+    }
     #expect(cart == before)
 }
 

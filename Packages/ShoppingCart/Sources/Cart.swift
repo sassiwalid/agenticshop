@@ -56,7 +56,9 @@ public struct Cart: Sendable, Equatable {
     /// Exact `Decimal` arithmetic, not rounded.
     public var subtotal: Money? {
         guard let currencyCode else { return nil }
-        let amount = lines.reduce(Decimal(0)) { $0 + $1.product.price.amount * Decimal($1.quantity) }
+        let amount = lines.reduce(Decimal(0)) {
+            $0 + $1.product.price.amount * Decimal($1.quantity)
+        }
         return Money(amount: amount, currencyCode: currencyCode)
     }
 
