@@ -265,6 +265,17 @@ func cart7_emptyCart() {
     #expect(cart.currencyCode == nil)
 }
 
+@Test("CART-7 emptyCart constant is an empty cart")
+func cart7_emptyCartConstant() {
+    let cart = Cart.emptyCart
+    #expect(cart.lines.isEmpty)
+    #expect(cart.productCount == 0)
+    #expect(cart.unitCount == 0)
+    #expect(cart.subtotal == nil)
+    #expect(cart.currencyCode == nil)
+    #expect(cart == Cart())
+}
+
 // MARK: - Vocabulary
 
 @Test("Product count and unit count differ")

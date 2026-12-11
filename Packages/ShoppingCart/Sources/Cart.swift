@@ -32,6 +32,10 @@ public struct Cart: Sendable, Equatable {
     /// The quantities a line may have.
     public static let quantityRange = 1...99
 
+    /// A cart with no lines (CART-7).
+    // swift-format-ignore: DontRepeatTypeInStaticProperties
+    public static let emptyCart = Cart()
+
     /// The lines, in the order their products were first added.
     public private(set) var lines: [CartLine] = []
 
