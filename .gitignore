@@ -8,3 +8,5 @@ DerivedData/
 Config/Secrets.xcconfig
 .claude/changed/
 .claude/tests.log
+.claude/rules-flagged/
+.claude/rules.log
