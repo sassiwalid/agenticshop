@@ -6,5 +6,7 @@ DerivedData/
 .claude/loads.log
 .claude/protect.log
 Config/Secrets.xcconfig
-.claude/changed/
+.claude/tested/
 .claude/tests.log
+.claude/rules-flagged/
+.claude/rules.log
