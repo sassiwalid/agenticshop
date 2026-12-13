@@ -7,7 +7,7 @@ if [ "$TOOL" = "Bash" ]; then
   TARGET=$(printf '%s' "$INPUT" | jq -r '.tool_input.command // ""')
   # A Bash command only counts if it names the project and looks like a write.
   case "$TARGET" in *.xcodeproj*) ;; *) exit 0 ;; esac
-  printf '%s' "$TARGET" | grep -Eq 'sed -i|perl -i|>|tee |mv |cp |rm ' || exit 0
+      printf '%s' "$TARGET" | sed -E 's/[0-9]*>&[0-9-]+//g; s#[0-9]*>>? */dev/null##g' | grep -Eq 'sed -i|perl -i|>|tee |mv |cp |rm ' || exit 0
 else
   TARGET=$(printf '%s' "$INPUT" | jq -r '.tool_input.file_path // ""')
   case "$TARGET" in *.xcodeproj/*) ;; *) exit 0 ;; esac
