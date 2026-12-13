@@ -10,3 +10,5 @@ Config/Secrets.xcconfig
 .claude/tests.log
 .claude/rules-flagged/
 .claude/rules.log
+
+.claude/worktrees/

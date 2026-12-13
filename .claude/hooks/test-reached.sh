@@ -42,7 +42,8 @@ if [ -z "$TESTS" ]; then
 fi
 
 START=$(date +%s)
-OUTPUT=$(swift test --filter "$TESTS" 2>&1)
+SLOT=""; [ -x "$CLAUDE_PROJECT_DIR/Scripts/build-slot.sh" ] && SLOT="$CLAUDE_PROJECT_DIR/Scripts/build-slot.sh"
+OUTPUT=$($SLOT swift test --filter "$TESTS" 2>&1)
 STATUS=$?
 printf '%s\n' "$(date '+%H:%M:%S') changed: $CHANGED outside: $OUTSIDE tests: $TESTS exit=$STATUS $(( $(date +%s) - START ))s stop_hook_active=$ACTIVE" >> "$LOG"
 
